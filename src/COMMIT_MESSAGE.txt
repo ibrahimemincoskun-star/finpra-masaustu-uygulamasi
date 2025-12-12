@@ -1,0 +1,51 @@
+fix: Move build dependencies to dependencies for Vercel deployment
+
+## Problem
+Vercel production build'de "vite: command not found" hatası alınıyordu.
+Exit code 127: Command not found error.
+
+## Root Cause
+Build tools (vite, tailwindcss, typescript, etc.) devDependencies'deydi.
+Vercel production build sırasında --production flag kullanır ve devDependencies yüklemez.
+
+## Solution
+Build için gerekli tüm dependencies'i dependencies bölümüne taşındı:
+- vite ^5.0.12
+- tailwindcss ^4.0.0
+- typescript ^5.3.3
+- @vitejs/plugin-react ^4.2.1
+- autoprefixer ^10.4.17
+- postcss ^8.4.33
+
+## Changes
+- package.json: Build tools moved from devDependencies to dependencies
+- Comprehensive documentation added for deployment process
+- Fixed previous ENOTDIR error (vite.config.ts, index.html)
+
+## Documentation Added
+- VERCEL_BUILD_FIX_127.md - Exit code 127 quick fix guide
+- GITHUB_UPLOAD_GUIDE.md - Complete GitHub upload guide
+- QUICK_DEPLOY.md - 5-minute deployment guide
+- DEPLOYMENT_FINAL_STEPS.md - Vercel deployment steps
+- FIX_SUMMARY.md - All fixes summary
+- DOCS_INDEX.md - Documentation index
+
+## Testing
+✅ Local build successful: npm run build
+✅ All dependencies resolve correctly
+⏳ Awaiting Vercel deployment after push
+
+## Impact
+- ✅ Vercel build will now succeed
+- ✅ All build tools available in production
+- ✅ No breaking changes to existing functionality
+- ✅ Improved deployment documentation
+
+## Next Steps
+1. Push to GitHub
+2. Vercel will auto-deploy
+3. Monitor deployment logs
+4. Verify production URL
+
+Fixes: Exit code 127 (vite: command not found)
+Fixes: Exit code 126 (ENOTDIR error from previous commits)

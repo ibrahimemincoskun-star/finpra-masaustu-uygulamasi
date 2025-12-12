@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Color Palette */
+:root {
+  --color-primary: #FB0000;
+  --color-accent: #9bff23;
+  --color-light-gray: #D2D2D2;
+  --color-dark-gray: #535353;
+  --color-black: #000000;
+  --color-white: #FFFFFF;
+}
+
+body {
+  font-family: 'Urbanist', sans-serif;
+}
+
+.dashboard-container {
+  border-radius: 1.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.sidebar-link {
+  transition: all 0.15s ease-in-out;
+  @apply flex items-center p-3 rounded-lg text-gray-700 hover:bg-gray-100 font-medium;
+}
+
+.sidebar-active {
+  background-color: rgba(251, 0, 0, 0.1);
+  color: #FB0000;
+  font-weight: 700;
+  border-left: 3px solid #FB0000;
+  padding-left: 13px;
+}
+
+.summary-card {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  border: 1px solid #f3f4f6;
+}
+
+.modal-bg {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.toggle-button {
+  transition: all 0.15s ease-in-out;
+  @apply px-4 py-3 text-lg rounded-xl transform;
+}
+
+.toggle-active-income {
+  background-color: #9bff23;
+  color: #000000;
+  font-weight: 700;
+  box-shadow: 0 4px 6px rgba(155, 255, 35, 0.3);
+}
+
+.toggle-inactive-income {
+  background-color: #f5f5f5;
+  color: #535353;
+  box-shadow: none;
+}
+
+.toggle-inactive-income:hover {
+  background-color: rgba(155, 255, 35, 0.1);
+}
+
+.toggle-active-expense {
+  background-color: #FB0000;
+  color: #FFFFFF;
+  font-weight: 700;
+  box-shadow: 0 4px 6px rgba(251, 0, 0, 0.3);
+}
+
+.toggle-inactive-expense {
+  background-color: #f5f5f5;
+  color: #535353;
+  box-shadow: none;
+}
+
+.toggle-inactive-expense:hover {
+  background-color: rgba(251, 0, 0, 0.1);
+}
+
+.logo-img {
+  height: 40px;
+  width: auto;
+  max-width: 150px;
+  object-fit: contain;
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 10px;
+  transition: background 0.2s ease;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* Firefox scrollbar */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #d1d5db #f1f1f1;
+}
